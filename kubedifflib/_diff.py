@@ -156,33 +156,6 @@ def check_file(printer, path, config):
   :param dict config: Contains Kubernetes parsing and access configuration.
   :return: Number of differences found.
   """
-  with open(path, 'r') as stream:
-    expected = yaml.load_all(stream)
-
-    differences = 0
-    for data in expected:
-      # data can be None, e.g. in cases where the doc ends with a '---'
-      if not data:
-        continue
-      try:
-        for kube_obj in KubeObject.from_dict(data, config["namespace"]):
-          printer.add(path, kube_obj)
-
-          try:
-            running = kube_obj.get_from_cluster(config["kubeconfig"])
-          except subprocess.CalledProcessError as e:
-            printer.diff(path, Difference(e.output, None))
-            differences += 1
-            continue
-
-          for difference in diff("", kube_obj.data, running):
-            differences += 1
-            printer.diff(path, difference)
-      except Exception:
-        print("Failed parsing %s." % (path))
-        raise
-
-    return differences
 
 
 class StdoutPrinter(object):
