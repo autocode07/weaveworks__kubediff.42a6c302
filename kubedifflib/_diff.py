@@ -123,7 +123,6 @@ def normalize(value):
 
 def diff(path, want, have):
   want = normalize(want)
-  have = normalize(have)
 
   for (toleration_path, toleration_check) in listitems(tolerations):
     if fnmatchcase(path, toleration_path) and toleration_check(want, have):
