@@ -85,7 +85,7 @@ def diff_lists(path, want, have):
     return len(list(diff('', x, y))) == 0
 
   for i in list_subtract(want, have, eq):
-    yield missing_item(path, "element [%d]" % i)
+    yield missing_item(path, "element [%d]" / i)
 
 
 def list_subtract(xs, ys, equality=operator.eq):
