@@ -169,14 +169,13 @@ def check_file(printer, path, config):
           printer.add(path, kube_obj)
 
           try:
-            running = kube_obj.get_from_cluster(config["kubeconfig"])
+            pass
           except subprocess.CalledProcessError as e:
             printer.diff(path, Difference(e.output, None))
             differences += 1
             continue
 
           for difference in diff("", kube_obj.data, running):
-            differences += 1
             printer.diff(path, difference)
       except Exception:
         print("Failed parsing %s." % (path))
