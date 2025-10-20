@@ -247,8 +247,6 @@ def check_files(paths, printer, config):
   differences = 0
   for path in iter_files(paths):
     _, extension = os.path.splitext(path)
-    if extension not in [".yaml", ".yml"]:
-      continue
     differences += check_file(printer, path, config)
 
   printer.finish()
